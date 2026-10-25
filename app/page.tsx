@@ -236,9 +236,16 @@ export default function Home() {
           <div className="relative border-l border-slate-200 pl-6 ml-4 space-y-8">
             {[
               {
+                role: "Frontend Developer",
+                company: "Kementerian Pekerjaan Umum",
+                date: "Aug 2025 - Present",
+                type: "Dev",
+                color: "bg-blue-50 text-blue-700 border-blue-200",
+              },
+              {
                 role: "Fullstack Developer",
                 company: "Kementerian Pekerjaan Umum",
-                date: "Oct 2024 - Present",
+                date: "Oct 2024 - Dec 2024",
                 type: "Dev",
                 color: "bg-blue-50 text-blue-700 border-blue-200",
               },
