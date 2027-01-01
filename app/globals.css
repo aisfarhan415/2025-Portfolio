@@ -474,3 +474,5 @@ body:not(.theme-glass) .portfolio-nav {
   .portfolio-hero { border-radius: 18px; }
   .portfolio-main { overflow-wrap: anywhere; }
 }
+
+@media (pointer: coarse) { .custom-cursor { display: none !important; } }

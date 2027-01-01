@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { motion, useAnimation } from "framer-motion";
+import { motion, useAnimation, useReducedMotion } from "framer-motion";
 
 const CustomCursor = () => {
   const [position, setPosition] = useState({ x: 0, y: 0 });
@@ -10,8 +10,10 @@ const CustomCursor = () => {
   });
   const [isHovering, setIsHovering] = useState(false);
   const controls = useAnimation();
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
+    if (reduceMotion || !window.matchMedia("(pointer: fine)").matches) return;
     const moveCursor = (e: MouseEvent) => {
       requestAnimationFrame(() => {
         setPosition({ x: e.clientX, y: e.clientY });
@@ -71,11 +73,13 @@ const CustomCursor = () => {
       document.removeEventListener("mouseout", hoverEffect);
       document.removeEventListener("scroll", changeStyle);
     };
-  }, [controls, isHovering]);
+  }, [controls, isHovering, reduceMotion]);
+
+  if (reduceMotion) return null;
 
   return (
     <motion.div
-      className="fixed pointer-events-none z-50 md:block hidden"
+      className="custom-cursor fixed pointer-events-none z-50 md:block hidden" aria-hidden="true"
       animate={controls}
       style={{
         x: position.x - 10,

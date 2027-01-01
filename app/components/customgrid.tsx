@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { playSound } from "../utils/audio";
 
 type Project = {
@@ -60,7 +61,7 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.45, delay: index * 0.08 }}
@@ -105,7 +106,7 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
               </div>
               <p className="text-sm leading-relaxed text-slate-700">{project.description}</p>
               <p className="text-xs font-medium text-blue-700">{project.tech}</p>
-              <p className="mt-auto border-t border-slate-200 pt-3 text-sm font-semibold text-blue-700">{project.link.startsWith("http") ? "View public source ↗" : "Read case study →"}</p>
+              <p className="mt-auto flex items-center gap-1 border-t border-slate-200 pt-3 text-sm font-semibold text-blue-700">{project.link.startsWith("http") ? "View public source" : "Read case study"} {project.link.startsWith("http") ? <ArrowUpRight size={14} aria-hidden="true" /> : <ArrowRight size={14} aria-hidden="true" />}</p>
             </div>
 
             {/* Glare overlay */}

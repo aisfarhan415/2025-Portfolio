@@ -1,12 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import Navbar from "./components/navbar";
 import "./globals.css";
 import ProjectGrid from "./components/customgrid";
 import Footer from "./components/footer";
-import { ArrowLeft, ArrowRight, Linkedin, Sparkles, Workflow } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Linkedin, Sparkles, Workflow } from "lucide-react";
 import Image from "next/image";
 import { useReviewStore } from "./components/reviewStore";
 import Magnetic from "./components/magnetic";
@@ -39,6 +39,7 @@ const item = {
 
 export default function Home() {
   const [mode, setMode] = useState<Mode>("recruiter");
+  const reduceMotion = useReducedMotion();
   const active = useMemo(() => modes[mode], [mode]);
   const { currentIndex, reviews, nextReview, prevReview } = useReviewStore();
 
@@ -48,7 +49,7 @@ export default function Home() {
 
       <motion.main
         variants={container}
-        initial="hidden"
+        initial={reduceMotion ? false : "hidden"}
         animate="show"
         className="portfolio-main relative mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 pb-16 pt-28 md:gap-14 md:px-8 md:pt-32"
       >
@@ -70,16 +71,16 @@ export default function Home() {
           <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Left Info Panel */}
             <div className="min-w-0 lg:col-span-7 flex flex-col justify-center">
-              <motion.p className="code-font text-xs font-semibold uppercase tracking-wider text-blue-700" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }}>
+              <motion.p className="code-font text-xs font-semibold uppercase tracking-wider text-blue-700" initial={reduceMotion ? false : { opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }}>
                 AIS FARHAN / FRONTEND ENGINEER
               </motion.p>
-              <motion.h1 className="portfolio-headline mt-4 max-w-2xl text-4xl font-semibold leading-tight text-slate-900 sm:text-5xl lg:text-6xl" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
+              <motion.h1 className="portfolio-headline mt-4 max-w-2xl text-4xl font-semibold leading-tight text-slate-900 sm:text-5xl lg:text-6xl" initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
                 I turn complex workflows into interfaces people can use.
               </motion.h1>
-              <motion.p className="mt-5 max-w-xl text-base leading-relaxed text-slate-700 md:text-lg" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}>
+              <motion.p className="mt-5 max-w-xl text-base leading-relaxed text-slate-700 md:text-lg" initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}>
                 Frontend engineer with a product design background. I bridge Figma and React, building responsive, API-integrated web applications for real operational needs.
               </motion.p>
-              <motion.div className="mt-8 flex flex-wrap gap-3" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }}>
+              <motion.div className="mt-8 flex flex-wrap gap-3" initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }}>
                 <Magnetic>
                   <motion.a 
                     whileHover={{ scale: 1.04 }} 
@@ -125,8 +126,8 @@ export default function Home() {
                   <p className="mt-1 text-sm leading-relaxed text-slate-300">Product thinking, prototypes and responsive interaction.</p>
                 </div>
                 <div className="flex flex-wrap gap-3 border-t border-slate-700 pt-4 text-sm">
-                  <a href="https://github.com/aisfarhan415" target="_blank" rel="noopener noreferrer" className="rounded-lg border border-slate-600 px-3 py-2 text-white hover:bg-slate-800">GitHub ↗</a>
-                  <a href="https://www.linkedin.com/in/aisfarhan/" target="_blank" rel="noopener noreferrer" className="rounded-lg border border-slate-600 px-3 py-2 text-white hover:bg-slate-800">LinkedIn ↗</a>
+                  <a href="https://github.com/aisfarhan415" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-slate-600 px-3 py-2 text-white hover:bg-slate-800">GitHub <ArrowUpRight size={14} aria-hidden="true" /></a>
+                  <a href="https://www.linkedin.com/in/aisfarhan/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-slate-600 px-3 py-2 text-white hover:bg-slate-800">LinkedIn <ArrowUpRight size={14} aria-hidden="true" /></a>
                 </div>
               </div>
             </div>
@@ -217,7 +218,7 @@ export default function Home() {
                 <p className="mt-2 text-sm leading-relaxed text-slate-700">A personal exploration of AI-assisted productivity. Source is private.</p>
               </div>
             </div>
-            <p className="mt-4 text-sm text-slate-700">This website itself is built with Next.js and TypeScript. <a href="https://github.com/aisfarhan415/2025-Portfolio" target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-700 underline underline-offset-4">View portfolio source ↗</a></p>
+            <p className="mt-4 text-sm text-slate-700">This website itself is built with Next.js and TypeScript. <a href="https://github.com/aisfarhan415/2025-Portfolio" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-blue-700 underline underline-offset-4">View portfolio source <ArrowUpRight size={14} aria-hidden="true" /></a></p>
           </div>
         </motion.section>
 
