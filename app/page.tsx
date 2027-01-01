@@ -50,18 +50,11 @@ export default function Home() {
         variants={container}
         initial="hidden"
         animate="show"
-        className="relative mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 pb-12 pt-28 md:px-8 md:pt-32"
+        className="portfolio-main relative mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 pb-16 pt-28 md:gap-14 md:px-8 md:pt-32"
       >
-        {/* Technical decorative details in page margins */}
-        <div className="absolute top-48 left-[-80px] hidden xl:flex items-center gap-2 text-[9px] code-font text-slate-400 select-none uppercase tracking-[0.2em] pointer-events-none rotate-90 origin-left">
-          <span>DESIGN / ENGINEERING</span>
-        </div>
-        <div className="absolute bottom-48 right-[-80px] hidden xl:flex items-center gap-2 text-[9px] code-font text-slate-400 select-none uppercase tracking-[0.2em] pointer-events-none -rotate-90 origin-right">
-          <span>JAKARTA, INDONESIA</span>
-        </div>
-        <motion.section id="hero" variants={item} whileHover={{ y: -2 }} className="ui-fancy rounded-3xl p-6 md:p-10">
+        <motion.section id="hero" variants={item} whileHover={{ y: -2 }} className="portfolio-hero ui-fancy p-6 md:p-10 lg:p-12">
           {/* Top cockpit status bar */}
-          <div className="mb-6 flex flex-wrap items-center justify-between border-b border-slate-300/40 pb-4 text-[10px] uppercase tracking-wider text-slate-500 code-font">
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-2 border-b border-slate-300/60 pb-5 text-xs uppercase tracking-wider text-slate-600 code-font">
             <div className="flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
               <span>Open to new opportunities</span>
@@ -74,19 +67,19 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="grid gap-8 lg:grid-cols-12">
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Left Info Panel */}
             <div className="min-w-0 lg:col-span-7 flex flex-col justify-center">
-              <motion.p className="code-font text-xs uppercase tracking-wider text-blue-600" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }}>
+              <motion.p className="code-font text-xs font-semibold uppercase tracking-wider text-blue-700" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }}>
                 AIS FARHAN / FRONTEND ENGINEER
               </motion.p>
-              <motion.h1 className="mt-3 max-w-xl text-3xl font-extrabold leading-tight text-slate-900 md:text-5xl" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
+              <motion.h1 className="portfolio-headline mt-4 max-w-2xl text-4xl font-semibold leading-tight text-slate-900 sm:text-5xl lg:text-6xl" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
                 I turn complex workflows into interfaces people can use.
               </motion.h1>
-              <motion.p className="mt-4 max-w-lg text-sm leading-relaxed text-slate-600 md:text-base" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}>
+              <motion.p className="mt-5 max-w-xl text-base leading-relaxed text-slate-700 md:text-lg" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}>
                 Frontend engineer with a product design background. I bridge Figma and React, building responsive, API-integrated web applications for real operational needs.
               </motion.p>
-              <motion.div className="mt-6 flex flex-wrap gap-3" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }}>
+              <motion.div className="mt-8 flex flex-wrap gap-3" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }}>
                 <Magnetic>
                   <motion.a 
                     whileHover={{ scale: 1.04 }} 
@@ -94,7 +87,7 @@ export default function Home() {
                     onMouseEnter={() => playSound.playHover()}
                     onClick={() => playSound.playClick()}
                     href="/#projects" 
-                    className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
+                    className="portfolio-primary inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-800"
                   >
                     Explore selected work <ArrowRight size={16} />
                   </motion.a>
@@ -106,7 +99,7 @@ export default function Home() {
                     onMouseEnter={() => playSound.playHover()}
                     onClick={() => playSound.playClick()}
                     href="mailto:aisfarhan.professional@gmail.com" 
-                    className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100/50"
+                    className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100/50"
                   >
                     Email me
                   </motion.a>
@@ -116,14 +109,14 @@ export default function Home() {
 
             {/* Engineering profile: real capabilities, not simulated telemetry */}
             <div className="lg:col-span-5">
-              <div className="ui-console rounded-2xl p-6 space-y-5">
+              <div className="portfolio-profile ui-console p-6 space-y-6 md:p-7">
                 <div className="flex items-center justify-between border-b border-slate-700 pb-4">
                   <p className="code-font text-xs uppercase tracking-wider text-slate-300">Engineering profile</p>
                   <span className="rounded-full bg-emerald-400/15 px-3 py-1 text-xs font-medium text-emerald-300">Open to work</span>
                 </div>
                 <div>
-                  <p className="text-xs uppercase tracking-wider text-blue-300">01 / Build</p>
-                  <p className="mt-2 text-lg font-semibold text-white">React · Next.js · TypeScript</p>
+                  <p className="code-font text-xs uppercase tracking-wider text-blue-200">01 / Build</p>
+                  <p className="mt-2 text-xl font-semibold text-white">React · Next.js · TypeScript</p>
                   <p className="mt-1 text-sm leading-relaxed text-slate-300">Reusable UI, forms, data tables and API integration.</p>
                 </div>
                 <div>
@@ -194,15 +187,15 @@ export default function Home() {
           ].map((stat) => (
             <motion.div key={stat.label} whileHover={{ y: -4, scale: 1.01 }} className="ui-surface rounded-2xl p-6">
               <p className="text-sm text-slate-500">{stat.label}</p>
-              <p className="mt-2 text-4xl font-bold text-slate-900">{stat.value}</p>
+              <p className="mt-2 text-2xl font-semibold text-slate-900 sm:text-3xl">{stat.value}</p>
               <p className="mt-1 text-xs text-slate-500">{stat.note}</p>
             </motion.div>
           ))}
         </motion.section>
 
-        <motion.section id="projects" variants={item} className="space-y-6">
-          <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-            <h2 className="text-3xl font-bold text-slate-900 md:text-5xl">Selected Work</h2>
+        <motion.section id="projects" variants={item} className="space-y-7">
+          <div className="flex flex-col gap-3 border-b border-slate-300/60 pb-5 md:flex-row md:items-end md:justify-between">
+            <div><p className="code-font text-xs font-semibold uppercase tracking-wider text-blue-700">01 / Selected work</p><h2 className="mt-2 text-3xl font-semibold text-slate-900 md:text-5xl">Design into delivery.</h2></div>
             <p className="max-w-md text-sm text-slate-600 md:text-base">Selected projects with concrete contributions, technologies, and links to available work.</p>
           </div>
           <ProjectGrid projects={projects} />
@@ -228,11 +221,11 @@ export default function Home() {
           </div>
         </motion.section>
 
-        <motion.section id="experience" variants={item} className="ui-fancy rounded-3xl p-8 md:p-12 space-y-8">
+        <motion.section id="experience" variants={item} className="ui-fancy rounded-3xl p-6 md:p-10 space-y-8">
           <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="code-font text-xs uppercase tracking-wider text-blue-700">Career Timeline</p>
-              <h2 className="mt-2 text-3xl font-bold text-slate-900 md:text-5xl">Professional Journey</h2>
+              <p className="code-font text-xs uppercase tracking-wider text-blue-700">02 / Experience</p>
+              <h2 className="mt-2 text-3xl font-bold text-slate-900 md:text-5xl">Experience</h2>
             </div>
             <p className="max-w-md text-sm text-slate-600">From digital product design to frontend development in the public sector.</p>
           </div>
@@ -294,10 +287,10 @@ export default function Home() {
           </div>
         </motion.section>
 
-        <motion.section id="testimonials" variants={item} className="ui-fancy rounded-3xl p-8 md:p-12">
+        <motion.section id="testimonials" variants={item} className="ui-fancy rounded-3xl p-6 md:p-10">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between mb-8">
             <div>
-              <p className="code-font text-xs uppercase tracking-wider text-blue-700">Testimonials</p>
+              <p className="code-font text-xs uppercase tracking-wider text-blue-700">03 / Recommendations</p>
               <h2 className="mt-2 text-3xl font-bold text-slate-900 md:text-5xl">What collaborators say</h2>
             </div>
             <p className="max-w-md text-sm text-slate-600">What colleagues and collaborators say about working with me.</p>

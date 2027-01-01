@@ -20,8 +20,8 @@ export default function Navbar() {
 
   return (
     <header className="fixed left-0 right-0 top-4 z-50 px-4 md:px-8">
-      <nav className="ui-surface mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-4 py-3 md:px-6">
-        <Link href="/#hero" className="code-font text-sm font-semibold text-blue-700">Ais Farhan</Link>
+      <nav className="portfolio-nav ui-surface mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-4 py-3 md:px-6">
+        <Link href="/#hero" className="text-base font-extrabold tracking-tight text-blue-700">Ais Farhan</Link>
 
         <div className="hidden items-center gap-4 md:flex">
           <div className="flex items-center gap-1">
@@ -41,7 +41,7 @@ export default function Navbar() {
             className="flex items-center gap-2 rounded-xl bg-slate-200/50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-300/60 hover:text-slate-900 border border-slate-300/40 transition"
           >
             <Sparkles size={11} className="text-blue-600 animate-pulse" />
-            <span>{theme === "tactile" ? "Old Design (Glass)" : "New Design (Tactile)"}</span>
+            <span>{theme === "tactile" ? "Glass view" : "Studio view"}</span>
           </button>
         </div>
 
@@ -91,7 +91,7 @@ export default function Navbar() {
                 className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-blue-50"
               >
                 <Sparkles size={13} className="text-blue-600" />
-                <span>{theme === "tactile" ? "Switch to Old Design (Glass)" : "Switch to New Design (Tactile)"}</span>
+                <span>{theme === "tactile" ? "Switch to glass view" : "Switch to studio view"}</span>
               </button>
             </motion.div>
           </motion.div>
