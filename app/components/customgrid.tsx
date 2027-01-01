@@ -1,14 +1,17 @@
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { playSound } from "../utils/audio";
 
 type Project = {
   imgSrc: string;
   altText: string;
-  logoSrc: string;
   name: string;
+  category: string;
+  description: string;
+  tech: string;
   year: string;
   link: string;
 };
@@ -17,6 +20,7 @@ type ProjectGridProps = { projects: Project[] };
 
 const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, index }) => {
   const cardRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
   
   const x = useMotionValue(0.5);
   const y = useMotionValue(0.5);
@@ -29,7 +33,7 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
   const glareOpacity = useSpring(useMotionValue(0), { stiffness: 150, damping: 20 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
+    if (!cardRef.current || reduceMotion || !window.matchMedia("(pointer: fine)").matches) return;
     const rect = cardRef.current.getBoundingClientRect();
     const width = rect.width;
     const height = rect.height;
@@ -79,27 +83,30 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
         >
           <Link
             href={project.link}
-            className="ui-surface group relative block overflow-hidden rounded-2xl h-full w-full"
+            className="portfolio-project ui-surface group relative flex h-full w-full flex-col overflow-hidden"
             style={{ transformStyle: "preserve-3d" }}
             onMouseEnter={handleMouseEnter}
             onClick={() => playSound.playClick()}
             {...(project.link.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           >
-            <div className="relative h-52 overflow-hidden border-b border-slate-100 bg-slate-50" style={{ transform: "translateZ(20px)" }}>
+            <div className="relative aspect-video overflow-hidden border-b border-slate-200 bg-slate-50" style={{ transform: "translateZ(20px)" }}>
               <Image
                 src={project.imgSrc}
                 alt={project.altText}
                 fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
               />
-              <motion.div whileHover={{ y: -2 }} className="absolute left-3 top-3 rounded-lg bg-white/95 px-3 py-2 shadow" style={{ transform: "translateZ(30px)" }}>
-                <Image src={project.logoSrc} alt={`${project.name} logo`} width={96} height={28} className="h-7 w-auto" />
-              </motion.div>
+              <span className="absolute left-3 top-3 rounded-full border border-slate-200 bg-white/95 px-3 py-1.5 text-xs font-semibold text-slate-800" style={{ transform: "translateZ(30px)" }}>{project.category}</span>
             </div>
-            <div className="flex items-center justify-between px-4 py-3 bg-white" style={{ transform: "translateZ(10px)" }}>
-              <h3 className="font-semibold text-slate-900">{project.name}</h3>
-              <span className="code-font text-xs text-slate-500">{project.year}</span>
+            <div className="flex flex-1 flex-col gap-3 px-5 py-5 md:px-6 md:py-6 bg-white" style={{ transform: "translateZ(10px)" }}>
+              <div className="flex items-baseline justify-between gap-2">
+                <h3 className="text-2xl font-semibold text-slate-900">{project.name}</h3>
+                <span className="code-font text-xs text-slate-600">{project.year}</span>
+              </div>
+              <p className="text-sm leading-relaxed text-slate-700">{project.description}</p>
+              <p className="text-xs font-medium text-blue-700">{project.tech}</p>
+              <p className="mt-auto flex items-center gap-1 border-t border-slate-200 pt-3 text-sm font-semibold text-blue-700">{project.link.startsWith("http") ? "View public source" : "Read case study"} {project.link.startsWith("http") ? <ArrowUpRight size={14} aria-hidden="true" /> : <ArrowRight size={14} aria-hidden="true" />}</p>
             </div>
 
             {/* Glare overlay */}
@@ -123,7 +130,7 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
 
 const ProjectGrid: React.FC<ProjectGridProps> = ({ projects }) => {
   return (
-    <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+    <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
       {projects.map((project, index) => (
         <ProjectCard key={project.name} project={project} index={index} />
       ))}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { MotionConfig } from "framer-motion";
 import { useThemeStore } from "./utils/themeStore";
 import "./globals.css";
 import CustomCursor from "./components/customcursor";
@@ -25,13 +26,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <title>Ais Farhan | UI/UX Designer & Frontend Developer</title>
-        <meta name="description" content="Ais Farhan's portfolio showcasing UI/UX design systems, front-end architecture, and custom AI integrations." />
+        <title>Ais Farhan | Frontend Engineer · Design-to-code</title>
+        <meta name="description" content="Frontend engineer Ais Farhan: React, Next.js, TypeScript, product design, and public-sector digital workflows. Explore selected case studies." />
         <link rel="icon" href="/assets/favicon.svg" />
       </head>
       <body>
-        <CustomCursor />
-        {children}
+        <MotionConfig reducedMotion="user">
+          <CustomCursor />
+          {children}
+        </MotionConfig>
       </body>
     </html>
   );

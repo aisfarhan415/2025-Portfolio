@@ -401,3 +401,85 @@ body:has(.control-shell) > .custom-cursor {
   .control-primary,
   .control-agent { transition: none; }
 }
+
+/* Recruiter-facing navigation and focus states. */
+section[id], footer[id] { scroll-margin-top: 7rem; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Studio visual direction: an editorial canvas with restrained blue accents.
+   Glass remains available as a separate visual theme. */
+:root {
+  --bg: #f6f5f0;
+  --surface: #ffffff;
+  --surface-2: #eef1f6;
+  --line: #d8dce4;
+  --text: #17233a;
+  --muted: #526179;
+  --primary: #2441c5;
+}
+body:not(.theme-glass) {
+  background: var(--bg);
+  background-image: none;
+}
+body:not(.theme-glass) .ui-surface,
+body:not(.theme-glass) .ui-fancy {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 4px rgba(23, 35, 58, 0.035);
+}
+body:not(.theme-glass) .ui-surface:hover,
+body:not(.theme-glass) .ui-fancy:hover {
+  background: var(--surface);
+  box-shadow: 0 10px 30px rgba(23, 35, 58, 0.07);
+}
+body:not(.theme-glass) .ui-pressed,
+body:not(.theme-glass) .ui-subtle {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+body:not(.theme-glass) .liquid-chip {
+  background: #eef1fb; border: 1px solid #d7dff7; box-shadow: none;
+}
+.portfolio-nav {
+  backdrop-filter: blur(18px);
+}
+body:not(.theme-glass) .portfolio-nav {
+  background: rgba(255,255,255,.96);
+  border-radius: 14px;
+}
+.portfolio-hero { border-radius: 22px; }
+.portfolio-headline {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.065em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.portfolio-profile {
+  border-radius: 18px;
+  background: #142746;
+  border: 1px solid #243956;
+  box-shadow: none;
+}
+.portfolio-primary { background: #2441c5; }
+.portfolio-primary:hover { background: #1c35a5; }
+.portfolio-project { border-radius: 16px; }
+.portfolio-project:hover { box-shadow: 0 14px 28px rgba(23,35,58,0.08); }
+@media (max-width: 767px) {
+  .portfolio-headline { letter-spacing: -0.045em; }
+  .portfolio-hero { border-radius: 18px; }
+  .portfolio-main { overflow-wrap: anywhere; }
+}
+
+@media (pointer: coarse) { .custom-cursor { display: none !important; } }
+
+/* Keep server-rendered markup stable across motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-main [style*="opacity"] { opacity: 1 !important; }
+  .portfolio-main [style*="transform"] { transform: none !important; }
+  .custom-cursor { display: none !important; }
+}

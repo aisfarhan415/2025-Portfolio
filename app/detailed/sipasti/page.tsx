@@ -6,23 +6,17 @@ export default function ProjectDetail() {
     <div>
       <Navbar />
       <DetailedPage
-        title="Ekatalog SIPASTI"
-        imageSrc="/assets/ekatalog-hero.svg"
-        client="Kementerian Pekerjaan Umum"
-        position="Front End Developer | UI/UX Designer"
+        title="SIPASTI — Infrastructure Procurement"
+        imageSrc="/assets/sipasti-workflow.svg"
+        client="Ministry of Public Works"
+        position="Frontend Developer | UI/UX"
         details={[
-          "As part of the Indonesian Ministry of PUPR’s digital transformation efforts, SIPASTI was developed to enhance transparency, efficiency, and accuracy in procurement processes. My role? Crafting an intuitive, accessible, and visually cohesive UI/UX that simplifies complex data while ensuring a seamless user experience.",
+          "Context: SIPASTI supports infrastructure procurement and planning workflows. The frontend needed to make a multi-step process and complex data easier to navigate.",
+          "My contribution: built reusable, responsive interfaces with React, Next.js, TypeScript and Tailwind CSS; implemented forms, data tables and role-based workflows; and collaborated on REST API integration with Laravel backend services.",
+          "The interface organizes requirements identification, vendor shortlisting and questionnaires into a clearer sequence. The illustration above is a schematic with synthetic labels, not a production screenshot. Internal records and operational data are intentionally excluded.",
         ]}
-        credits={[
-          "UI/UX Designer & Front-End Developer - Farhan",
-          "Backend Developer - Aditya",
-        ]}
-        showcases={[
-          "/assets/sipasti-showcase1.svg",
-          "/assets/sipasti-showcase2.svg",
-          "/assets/sipasti-showcase3.svg",
-          "/assets/sipasti-showcase4.svg",
-        ]}
+        credits={["Frontend and UI/UX contribution — Ais Farhan", "Backend — collaborating engineering team"]}
+        showcases={[]}
       />
     </div>
   );
