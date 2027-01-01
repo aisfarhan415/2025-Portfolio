@@ -206,6 +206,26 @@ export default function Home() {
             <p className="max-w-md text-sm text-slate-600 md:text-base">Selected projects with concrete contributions, technologies, and links to available work.</p>
           </div>
           <ProjectGrid projects={projects} />
+          <div className="ui-surface rounded-2xl p-6 md:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p className="code-font text-xs font-medium uppercase tracking-wider text-blue-700">Exploring applied AI</p>
+                <h3 className="mt-2 text-xl font-bold text-slate-900">Learning through personal prototypes</h3>
+              </div>
+              <span className="liquid-chip rounded-full px-3 py-1 text-xs">Experiments · not production claims</span>
+            </div>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-xl border border-slate-300/70 p-4">
+                <h4 className="text-sm font-semibold text-slate-900">Ollama Chat Client</h4>
+                <p className="mt-2 text-sm leading-relaxed text-slate-700">A personal exploration of local language-model interfaces. Source is private.</p>
+              </div>
+              <div className="rounded-xl border border-slate-300/70 p-4">
+                <h4 className="text-sm font-semibold text-slate-900">AI Manager Bot</h4>
+                <p className="mt-2 text-sm leading-relaxed text-slate-700">A personal exploration of AI-assisted productivity. Source is private.</p>
+              </div>
+            </div>
+            <p className="mt-4 text-sm text-slate-700">This website itself is built with Next.js and TypeScript. <a href="https://github.com/aisfarhan415/2025-Portfolio" target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-700 underline underline-offset-4">View portfolio source ↗</a></p>
+          </div>
         </motion.section>
 
         <motion.section id="experience" variants={item} className="ui-fancy rounded-3xl p-8 md:p-12 space-y-8">

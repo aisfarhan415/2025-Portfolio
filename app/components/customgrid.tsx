@@ -87,12 +87,12 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
             onClick={() => playSound.playClick()}
             {...(project.link.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           >
-            <div className="relative h-52 overflow-hidden border-b border-slate-100 bg-slate-50" style={{ transform: "translateZ(20px)" }}>
+            <div className="relative aspect-video overflow-hidden border-b border-slate-100 bg-slate-50" style={{ transform: "translateZ(20px)" }}>
               <Image
                 src={project.imgSrc}
                 alt={project.altText}
                 fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                sizes="(max-width: 768px) 100vw, 50vw"
                 className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
               />
               <span className="absolute left-3 top-3 rounded-lg bg-white/95 px-3 py-2 text-xs font-semibold text-slate-800 shadow" style={{ transform: "translateZ(30px)" }}>{project.category}</span>
@@ -128,7 +128,7 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
 
 const ProjectGrid: React.FC<ProjectGridProps> = ({ projects }) => {
   return (
-    <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+    <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
       {projects.map((project, index) => (
         <ProjectCard key={project.name} project={project} index={index} />
       ))}
