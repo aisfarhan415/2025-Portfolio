@@ -74,7 +74,7 @@ export default function Footer() {
               </Link>
               <Link 
                 href="https://www.linkedin.com/in/aisfarhan/" 
-                target="_blank" 
+                target="_blank" rel="noopener noreferrer" 
                 onMouseEnter={() => playSound.playHover()}
                 onClick={() => playSound.playClick()}
                 className="inline-flex justify-center items-center rounded-xl border border-slate-300 bg-white/40 hover:bg-white/70 px-5 py-3.5 text-sm font-semibold text-slate-700 transition text-center"
@@ -88,20 +88,20 @@ export default function Footer() {
           <div className="lg:col-span-6">
             <div className="ui-surface rounded-2xl p-5 md:p-7 space-y-4">
               <p className="code-font text-[10px] uppercase tracking-wider text-slate-400 border-b border-slate-300/40 pb-2">
-                SEND_DIRECT_MESSAGE // FORM_GATEWAY
+                Send a message
               </p>
               
               {status === "success" ? (
                 <div className="py-12 flex flex-col items-center justify-center text-center space-y-3">
                   <CheckCircle2 size={40} className="text-emerald-500 animate-pulse" />
-                  <h3 className="font-bold text-slate-900 text-lg">Message Transmission Complete</h3>
-                  <p className="text-xs text-slate-500 code-font">STATUS: 200 OK // SENT_SUCCESS</p>
+                  <h3 className="font-bold text-slate-900 text-lg">Message received</h3>
+                  <p className="text-xs text-slate-500 code-font">Thank you for reaching out.</p>
                 </div>
               ) : status === "error" ? (
                 <div className="py-12 flex flex-col items-center justify-center text-center space-y-3">
                   <XCircle size={40} className="text-rose-500 animate-bounce" />
-                  <h3 className="font-bold text-slate-900 text-lg">Transmission Interrupted</h3>
-                  <p className="text-xs text-rose-500 code-font">STATUS: ERROR // HANDSHAKE_FAILED</p>
+                  <h3 className="font-bold text-slate-900 text-lg">Message not sent</h3>
+                  <p className="text-xs text-rose-500 code-font">Please try again or email me directly.</p>
                   <button 
                     onClick={() => {
                       setStatus("idle");
@@ -110,15 +110,15 @@ export default function Footer() {
                     onMouseEnter={() => playSound.playHover()}
                     className="mt-3 px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-semibold hover:bg-slate-800 transition"
                   >
-                    Retry Handshake
+                    Try again
                   </button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="space-y-1">
-                    <label className="text-[10px] uppercase tracking-wider text-slate-500 code-font block">Sender Name</label>
+                    <label className="text-[10px] uppercase tracking-wider text-slate-500 code-font block" htmlFor="contact-name">Your name</label>
                     <input 
-                      type="text" 
+                      id="contact-name" autoComplete="name" type="text" 
                       required
                       placeholder="e.g. John Doe"
                       value={formData.name}
@@ -129,9 +129,9 @@ export default function Footer() {
                   </div>
                   
                   <div className="space-y-1">
-                    <label className="text-[10px] uppercase tracking-wider text-slate-500 code-font block">Sender Email</label>
+                    <label className="text-[10px] uppercase tracking-wider text-slate-500 code-font block" htmlFor="contact-email">Email address</label>
                     <input 
-                      type="email" 
+                      id="contact-email" autoComplete="email" type="email" 
                       required
                       placeholder="e.g. john@example.com"
                       value={formData.email}
@@ -142,8 +142,8 @@ export default function Footer() {
                   </div>
                   
                   <div className="space-y-1">
-                    <label className="text-[10px] uppercase tracking-wider text-slate-500 code-font block">Payload Message</label>
-                    <textarea 
+                    <label className="text-[10px] uppercase tracking-wider text-slate-500 code-font block" htmlFor="contact-message">Message</label>
+                    <textarea id="contact-message" 
                       required
                       rows={3}
                       placeholder="Enter your message..."
@@ -161,10 +161,10 @@ export default function Footer() {
                     className="ui-surface w-full flex items-center justify-center gap-2 rounded-xl py-3 text-xs font-bold text-slate-800 hover:bg-slate-200/30 active:shadow-inner disabled:opacity-50 transition uppercase tracking-wider"
                   >
                     {status === "sending" ? (
-                      <span>Transmitting...</span>
+                      <span>Sending…</span>
                     ) : (
                       <>
-                        <span>Transmit Message</span>
+                        <span>Send message</span>
                         <Send size={12} />
                       </>
                     )}

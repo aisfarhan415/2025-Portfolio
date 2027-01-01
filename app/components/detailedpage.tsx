@@ -65,8 +65,7 @@ const DetailedPage = ({
         </div>
 
         <div className="mt-6 grid gap-5 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            {buttonText && buttonOnClick ? (
+          {buttonText && buttonOnClick ? (<div className="lg:col-span-4">
               <button
                 onClick={() => {
                   playSound.playClick();
@@ -78,9 +77,8 @@ const DetailedPage = ({
                 {buttonText}
                 <ArrowUpRight className="h-4 w-4" />
               </button>
-            ) : null}
-          </div>
-          <div className="space-y-3 lg:col-span-8">
+          </div>) : null}
+          <div className={buttonText && buttonOnClick ? "space-y-3 lg:col-span-8" : "space-y-3 lg:col-span-12"}>
             {details.map((item, index) => (
               <p key={index} className="text-sm leading-relaxed text-slate-700 md:text-base">{item}</p>
             ))}
@@ -89,7 +87,7 @@ const DetailedPage = ({
       </section>
 
       <section className="mt-5 grid gap-5 lg:grid-cols-12">
-        <article className="ui-surface rounded-3xl p-6 lg:col-span-4">
+        <article className={showcases.length ? "ui-surface rounded-3xl p-6 lg:col-span-4" : "ui-surface rounded-3xl p-6 lg:col-span-12"}>
           <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.16em] text-slate-600">Credits</h2>
           <ul className="space-y-2 text-sm text-slate-700">
             {credits.map((credit, index) => (
@@ -98,7 +96,7 @@ const DetailedPage = ({
           </ul>
         </article>
 
-        <article className="ui-surface rounded-3xl p-6 lg:col-span-8">
+        {showcases.length > 0 && <article className="ui-surface rounded-3xl p-6 lg:col-span-8">
           <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.16em] text-slate-600">Showcases</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {showcases.map((src, index) => (
@@ -118,7 +116,7 @@ const DetailedPage = ({
               </motion.button>
             ))}
           </div>
-        </article>
+        </article>}
       </section>
 
       <div className="mt-5">

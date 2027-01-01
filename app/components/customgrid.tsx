@@ -7,8 +7,10 @@ import { playSound } from "../utils/audio";
 type Project = {
   imgSrc: string;
   altText: string;
-  logoSrc: string;
   name: string;
+  category: string;
+  description: string;
+  tech: string;
   year: string;
   link: string;
 };
@@ -93,13 +95,16 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
                 sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
                 className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
               />
-              <motion.div whileHover={{ y: -2 }} className="absolute left-3 top-3 rounded-lg bg-white/95 px-3 py-2 shadow" style={{ transform: "translateZ(30px)" }}>
-                <Image src={project.logoSrc} alt={`${project.name} logo`} width={96} height={28} className="h-7 w-auto" />
-              </motion.div>
+              <span className="absolute left-3 top-3 rounded-lg bg-white/95 px-3 py-2 text-xs font-semibold text-slate-800 shadow" style={{ transform: "translateZ(30px)" }}>{project.category}</span>
             </div>
-            <div className="flex items-center justify-between px-4 py-3 bg-white" style={{ transform: "translateZ(10px)" }}>
-              <h3 className="font-semibold text-slate-900">{project.name}</h3>
-              <span className="code-font text-xs text-slate-500">{project.year}</span>
+            <div className="space-y-3 px-5 py-5 bg-white" style={{ transform: "translateZ(10px)" }}>
+              <div className="flex items-baseline justify-between gap-2">
+                <h3 className="text-xl font-semibold text-slate-900">{project.name}</h3>
+                <span className="code-font text-xs text-slate-600">{project.year}</span>
+              </div>
+              <p className="text-sm leading-relaxed text-slate-700">{project.description}</p>
+              <p className="text-xs font-medium text-blue-700">{project.tech}</p>
+              <p className="text-sm font-semibold text-slate-900">{project.link.startsWith("http") ? "View public source ↗" : "Read case study →"}</p>
             </div>
 
             {/* Glare overlay */}

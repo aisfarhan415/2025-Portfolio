@@ -21,7 +21,7 @@ export default function Navbar() {
   return (
     <header className="fixed left-0 right-0 top-4 z-50 px-4 md:px-8">
       <nav className="ui-surface mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-4 py-3 md:px-6">
-        <Link href="/#hero" className="code-font text-sm font-semibold text-blue-700">aisfarhan.dev</Link>
+        <Link href="/#hero" className="code-font text-sm font-semibold text-blue-700">Ais Farhan</Link>
 
         <div className="hidden items-center gap-4 md:flex">
           <div className="flex items-center gap-1">
@@ -45,7 +45,7 @@ export default function Navbar() {
           </button>
         </div>
 
-        <button onClick={() => setOpen((v) => !v)} className="rounded-lg border border-slate-200 p-2 text-slate-600 md:hidden">
+        <button onClick={() => setOpen((v) => !v)} aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} className="rounded-lg border border-slate-200 p-2 text-slate-600 md:hidden">
           {open ? <X size={16} /> : <Menu size={16} />}
         </button>
       </nav>

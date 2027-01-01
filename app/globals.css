@@ -401,3 +401,11 @@ body:has(.control-shell) > .custom-cursor {
   .control-primary,
   .control-agent { transition: none; }
 }
+
+/* Recruiter-facing navigation and focus states. */
+section[id], footer[id] { scroll-margin-top: 7rem; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
