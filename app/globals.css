@@ -476,3 +476,10 @@ body:not(.theme-glass) .portfolio-nav {
 }
 
 @media (pointer: coarse) { .custom-cursor { display: none !important; } }
+
+/* Keep server-rendered markup stable across motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-main [style*="opacity"] { opacity: 1 !important; }
+  .portfolio-main [style*="transform"] { transform: none !important; }
+  .custom-cursor { display: none !important; }
+}

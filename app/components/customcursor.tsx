@@ -75,8 +75,6 @@ const CustomCursor = () => {
     };
   }, [controls, isHovering, reduceMotion]);
 
-  if (reduceMotion) return null;
-
   return (
     <motion.div
       className="custom-cursor fixed pointer-events-none z-50 md:block hidden" aria-hidden="true"

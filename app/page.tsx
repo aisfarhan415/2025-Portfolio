@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import Navbar from "./components/navbar";
 import "./globals.css";
 import ProjectGrid from "./components/customgrid";
@@ -39,7 +39,6 @@ const item = {
 
 export default function Home() {
   const [mode, setMode] = useState<Mode>("recruiter");
-  const reduceMotion = useReducedMotion();
   const active = useMemo(() => modes[mode], [mode]);
   const { currentIndex, reviews, nextReview, prevReview } = useReviewStore();
 
@@ -49,7 +48,7 @@ export default function Home() {
 
       <motion.main
         variants={container}
-        initial={reduceMotion ? false : "hidden"}
+        initial="hidden"
         animate="show"
         className="portfolio-main relative mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 pb-16 pt-28 md:gap-14 md:px-8 md:pt-32"
       >
@@ -71,16 +70,16 @@ export default function Home() {
           <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Left Info Panel */}
             <div className="min-w-0 lg:col-span-7 flex flex-col justify-center">
-              <motion.p className="code-font text-xs font-semibold uppercase tracking-wider text-blue-700" initial={reduceMotion ? false : { opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }}>
+              <motion.p className="code-font text-xs font-semibold uppercase tracking-wider text-blue-700" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }}>
                 AIS FARHAN / FRONTEND ENGINEER
               </motion.p>
-              <motion.h1 className="portfolio-headline mt-4 max-w-2xl text-4xl font-semibold leading-tight text-slate-900 sm:text-5xl lg:text-6xl" initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
+              <motion.h1 className="portfolio-headline mt-4 max-w-2xl text-4xl font-semibold leading-tight text-slate-900 sm:text-5xl lg:text-6xl" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
                 I turn complex workflows into interfaces people can use.
               </motion.h1>
-              <motion.p className="mt-5 max-w-xl text-base leading-relaxed text-slate-700 md:text-lg" initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}>
+              <motion.p className="mt-5 max-w-xl text-base leading-relaxed text-slate-700 md:text-lg" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}>
                 Frontend engineer with a product design background. I bridge Figma and React, building responsive, API-integrated web applications for real operational needs.
               </motion.p>
-              <motion.div className="mt-8 flex flex-wrap gap-3" initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }}>
+              <motion.div className="mt-8 flex flex-wrap gap-3" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }}>
                 <Magnetic>
                   <motion.a 
                     whileHover={{ scale: 1.04 }} 
