@@ -7,21 +7,18 @@ export default function ProjectDetail() {
       <Navbar />
       <DetailedPage
         title="Ekatalog SIPASTI"
-        imageSrc="/assets/ekatalog-hero.svg"
+        imageSrc="/assets/sipasti-synthetic.svg"
         client="Kementerian Pekerjaan Umum"
         position="Front End Developer | UI/UX Designer"
         details={[
-          "As part of the Indonesian Ministry of PUPR’s digital transformation efforts, SIPASTI was developed to enhance transparency, efficiency, and accuracy in procurement processes. My role? Crafting an intuitive, accessible, and visually cohesive UI/UX that simplifies complex data while ensuring a seamless user experience.",
+          "SIPASTI supports infrastructure procurement and planning. My frontend work included reusable responsive interfaces with React, Next.js and TypeScript, multi-step and role-based workflows, data tables and REST API integration with Laravel backend services. The diagram is a synthetic illustration; no operational records or internal screenshots are shown.",
         ]}
         credits={[
           "UI/UX Designer & Front-End Developer - Farhan",
           "Backend Developer - Aditya",
         ]}
         showcases={[
-          "/assets/sipasti-showcase1.svg",
-          "/assets/sipasti-showcase2.svg",
-          "/assets/sipasti-showcase3.svg",
-          "/assets/sipasti-showcase4.svg",
+          "/assets/sipasti-synthetic.svg",
         ]}
       />
     </div>

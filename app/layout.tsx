@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { useThemeStore } from "./utils/themeStore";
 import "./globals.css";
 import CustomCursor from "./components/customcursor";
@@ -11,6 +12,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   const { theme } = useThemeStore();
+  const pathname = usePathname();
 
   useEffect(() => {
     if (theme === "glass") {
@@ -30,7 +32,7 @@ export default function RootLayout({
         <link rel="icon" href="/assets/favicon.svg" />
       </head>
       <body>
-        <CustomCursor />
+        {pathname !== "/" && <CustomCursor />}
         {children}
       </body>
     </html>
